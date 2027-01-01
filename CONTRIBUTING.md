@@ -15,7 +15,10 @@ mise run lint                # every hook on the whole tree, as in CI
 
 Always through the wrapper, which reaches the state database
 ([ADR 0002](docs/adr/0002-state-in-postgresql.md)) with the current
-kubectl context:
+kubectl context, and reads the Proxmox API token from Vault
+([ADR 0005](docs/adr/0005-proxmox-api-access.md)). It needs `kubectl`
+access to the cluster and a valid `vault login`. Copy
+`terraform.tfvars.example` to `terraform.tfvars` first.
 
 ```bash
 scripts/tf.sh init
