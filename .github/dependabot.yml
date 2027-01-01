@@ -1,8 +1,7 @@
 version: 2
 
 # Tools pinned in mise.toml are not covered by Dependabot: Renovate will
-# handle them (see the homelab roadmap). The terraform ecosystem joins with
-# the first Terraform code.
+# handle them (see the homelab roadmap).
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -31,3 +30,13 @@ updates:
       pre-commit-minor-and-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+
+  - package-ecosystem: "terraform"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    cooldown:
+      default-days: 7

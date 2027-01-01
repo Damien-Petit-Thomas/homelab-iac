@@ -1,0 +1,2 @@
+# Copy to terraform.tfvars (untracked, ADR 0003) and set the real values.
+proxmox_endpoint = "https://pve1.example.net:8006/"

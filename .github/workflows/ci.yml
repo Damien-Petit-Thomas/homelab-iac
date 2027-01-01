@@ -43,6 +43,33 @@ jobs:
           SKIP: no-commit-to-branch
         run: mise run lint
 
+  # Configuration check without the backend: the state database is only
+  # reachable from inside the homelab. Providers are fetched and checked
+  # against the hashes in .terraform.lock.hcl.
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned toolchain
+        uses: jdx/mise-action@6612f0ef07ed2a736cd1e00a94a065522dd41195 # v5.2.5
+        with:
+          version: 2026.9.14
+          # mise-v2026.9.14-linux-x64, checked against the release SHASUMS256
+          # and its GitHub build attestation.
+          sha256: 2b289d1b3074e0b1d3f95bad0bd78bbc517c1a5bcb020cbc1643d260f5d1a351
+
+      - name: terraform validate
+        run: |
+          terraform init -backend=false -input=false -lockfile=readonly
+          terraform validate
+
   # Single required status check for the ruleset: a stable name, independent
   # of job names and matrices. Every other job must be in its needs (checked
   # by the ci-gate hook).
@@ -51,6 +78,7 @@ jobs:
     if: always()
     needs:
       - lint
+      - validate
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     permissions: {}

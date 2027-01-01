@@ -9,3 +9,4 @@ rejected alternatives. Superseded records are kept, with their successor noted.
 | [0002](0002-state-in-postgresql.md) | Terraform state in PostgreSQL on CloudNativePG | Accepted |
 | [0003](0003-neutral-public-inventory.md) | Public code, private inventory | Accepted |
 | [0004](0004-import-never-recreate.md) | Existing guests are imported, never recreated | Accepted |
+| [0005](0005-proxmox-api-access.md) | Proxmox API: publicly trusted TLS and a token that cannot destroy | Accepted |

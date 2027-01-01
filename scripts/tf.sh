@@ -6,8 +6,9 @@
 #
 # Opens a kubectl port-forward to the read-write service of the
 # CloudNativePG cluster, builds PG_CONN_STR from the cluster's application
-# Secret, runs terraform with the given arguments, then closes the tunnel.
-# The password only travels through the environment, never through argv or
+# Secret, reads the Proxmox API token from Vault, runs terraform with the
+# given arguments, then closes the tunnel.
+# Secrets only travel through the environment, never through argv or
 # a file.
 set -euo pipefail
 
@@ -49,5 +50,13 @@ PG_CONN_STR="$(
           + "?sslmode=verify-ca&sslrootcert=\($ca | @uri)"'
 )"
 export PG_CONN_STR
+
+# Proxmox API token (user@realm!id=secret) from Vault, environment only.
+# Requires a valid Vault session (vault login).
+PROXMOX_VE_API_TOKEN="$(
+  vault kv get -format=json "${TF_PROXMOX_TOKEN_PATH:-homelab/proxmox-terraform}" \
+    | jq -r '.data.data | "\(.token_id)=\(.secret)"'
+)"
+export PROXMOX_VE_API_TOKEN
 
 terraform "$@"
