@@ -11,6 +11,17 @@ pre-commit install           # git hooks, run from a mise-activated shell
 mise run lint                # every hook on the whole tree, as in CI
 ```
 
+## Running Terraform
+
+Always through the wrapper, which reaches the state database
+([ADR 0002](docs/adr/0002-state-in-postgresql.md)) with the current
+kubectl context:
+
+```bash
+scripts/tf.sh init
+scripts/tf.sh plan
+```
+
 ## Changing infrastructure
 
 1. Change the code on a branch; `terraform plan` must show only the intended

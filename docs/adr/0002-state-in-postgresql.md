@@ -14,6 +14,11 @@ laptops. The homelab already runs CloudNativePG for its databases.
 - Credentials from the cluster (the CloudNativePG application Secret),
   passed to Terraform through the `PG_CONN_STR` environment variable, never
   as an argument or in a file.
+- `scripts/tf.sh` opens the tunnel, builds `PG_CONN_STR` and runs
+  terraform. TLS uses `sslmode=verify-ca` against the cluster's own CA
+  (CloudNativePG issues one CA per cluster): through the tunnel the host is
+  127.0.0.1, which the server certificate cannot name, so `verify-full`
+  is not possible; the chain is still verified.
 
 ## Consequences
 - Terraform needs a running k3s cluster. It cannot repair the Proxmox

@@ -5,9 +5,8 @@ created by hand, without recreating them, and makes their configuration
 reviewable: the first goal is boot behaviour (`onboot`, start order), because
 after a power cut nothing restarted on its own.
 
-**Status:** bootstrapping. Repository foundations first; the Proxmox
-provider, the state backend and the guest imports follow in separate pull
-requests.
+**Status:** bootstrapping. Foundations and the state backend are in place;
+the Proxmox provider and the guest imports follow in separate pull requests.
 
 ## Design
 
